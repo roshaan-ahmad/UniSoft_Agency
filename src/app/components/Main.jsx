@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import "../styles.css"; // keep the path your original file used
+import "../styles.css";
 import { motion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
 import Link from "next/link";
@@ -19,7 +19,7 @@ const SHOW = {
 };
 
 // TODO: one source of truth. These must match /about, /portfolio and /ceo
-// (About says 50+ projects / 30+ clients, CEO says 500+ clients).
+// (About says 50+ projects / 30+ clients, CEO says 30+ clients).
 const STATS = { projects: "50+", clients: "30+", years: "3+" };
 
 const fadeUp = {
