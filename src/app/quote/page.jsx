@@ -264,6 +264,12 @@ function Quote() {
                     placeholder="What is your budget for this project?"
                   />
                 </div>
+                <ErrorMessage
+                  name="budget"
+                  component="span"
+                  className="error"
+                />
+
 
                 <div className="inputGroup textareaGroup">
                   <i className="ri-chat-3-line"></i>

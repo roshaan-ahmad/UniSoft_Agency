@@ -2916,7 +2916,7 @@
 
 .ctProcessList li {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
   counter-increment: steps;
   padding: 11px 0;
@@ -3665,7 +3665,7 @@
 ================================ */
 
 .srvSection {
-  padding: 100px 7%;
+  padding: 10px 7%;
   background:
     radial-gradient(
       circle at top left,
@@ -3708,7 +3708,7 @@
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: #8ec5ff;
-  margin-bottom: 20px;
+  margin-top: 22px;
 }
 
 .srvHeader h1 {
@@ -3716,7 +3716,6 @@
   line-height: 1.1;
   font-weight: 900;
   margin-bottom: 20px;
-
   background: linear-gradient(90deg, #fff, #8ec5ff, #5ab3ff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -8284,6 +8283,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+
 }
 
 .ctWhyList li {
@@ -8291,7 +8291,7 @@
   align-items: center;
   gap: 10px;
   font-size: 13px;
-  color: #d1d5db;
+  color: #d1d5db;  
 }
 
 .ctWhyList li i {
@@ -8303,6 +8303,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
+  text-align: center;
 }
 
 .ctSocialBtn {

@@ -218,9 +218,9 @@ const Main = () => {
 
             {/* LEFT */}
             <motion.div initial="hidden" animate="show" variants={fadeUp}>
-              <div className="mainBadge">
+              {/* <div className="mainBadge">
                 <i className="ri-rocket-line" aria-hidden="true"></i> Trusted Software Development Company
-              </div>
+              </div> */}
               <h1 className="mainH1">
                 Transforming Businesses Through{" "}
 

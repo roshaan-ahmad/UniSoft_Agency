@@ -1,19 +1,9 @@
-// app/services/page.jsx
-// ─────────────────────────────────────────────────────────────────────────────
-// SEO FIXES:
-// 1. Added canonical URL (was completely missing)
-// 2. Added openGraph metadata with image (was missing — social shares showed no image)
-// 3. Added twitter card metadata (was missing)
-// 4. Fixed SeoSchema: servicesSchema was imported but NEVER rendered in JSX
-// 5. Added breadcrumbSchema rendered in JSX
-// 6. Improved H1 to include keywords
-// 7. Added aria-label to <section>
-// ─────────────────────────────────────────────────────────────────────────────
 
 import Link from "next/link";
 import BackButton from "../components/BackButton";
 import { servicesSchema, breadcrumbSchema } from "../lib/schema.js";
 import SeoSchema from "../components/SeoSchema";
+import "../../app/services.css";
 
 export const metadata = {
   title: "Our Services – Software, SEO, Web Dev & Automation",
