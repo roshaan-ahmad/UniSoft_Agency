@@ -2701,9 +2701,9 @@
 }
 
 .ctInput:focus {
-  border-color: rgba(56, 189, 248, 0.5);
-  background: rgba(56, 189, 248, 0.05);
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.08);
+  /* border-color: rgba(56, 189, 248, 0.5); */
+  /* background: rgba(56, 189, 248, 0.05); */
+  /* box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.08); */
 }
 
 .ctSelect {
@@ -8168,6 +8168,7 @@
   font-size: 14px;
   padding: 14px 0;
   font-family: "Space Grotesk", sans-serif;
+  padding-left: 20px;
 }
 
 .ctInput::placeholder {
@@ -8185,13 +8186,13 @@
 
 .ctTextareaWrap {
   align-items: flex-start;
-  padding-top: 12px;
+  padding-top: 1px;
 }
 
 .ctTextarea {
   resize: none;
-  padding: 0;
-  line-height: 1.6;
+  padding-left: 20px;
+  line-height: 1;
 }
 
 .ctError {
