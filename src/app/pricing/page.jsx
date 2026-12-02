@@ -18,34 +18,34 @@ const page = () => {
   const [packagePlane, setPackagePlane] = useState(null)
 
   const pricingPlans = [
-    // {
-    //   id: "free",
-    //   title: "Tester",
-    //   priceTag: "$1",
-    //   price: 1,
-    //   desc: "Best for small businesses",
-    //   features: [
-    //     "1-3 Page Website",
-    //     "Responsive Design",
-    //   ],
-    //   packageName: "Tester Package",
-    //   popular: false
-    // },
-    // {
-    //   id:"starter",
-    //   title: "Starter",
-    //   priceTag: "$149",
-    //   price: 149,
-    //   desc: "Best for small businesses",
-    //   features: [
-    //     "1-3 Page Website",
-    //     "Basic SEO Setup",
-    //     "Responsive Design",
-    //     "Email Integration"
-    //   ],
-    //   packageName: "Starter Package",
-    //   popular: false
-    // },
+    {
+      id: "free",
+      title: "50% Off",
+      priceTag: "$1",
+      price: 1,
+      desc: "Buy now and get 50% off on your next 10 purchases",
+      features: [
+        "1-3 Page Website",
+        "Responsive Design",
+      ],
+      packageName: "Tester Package",
+      popular: false
+    },
+    {
+      id:"starter",
+      title: "Starter",
+      priceTag: "$149",
+      price: 149,
+      desc: "Best for small businesses",
+      features: [
+        "1-3 Page Website",
+        "Basic SEO Setup",
+        "Responsive Design",
+        "Email Integration"
+      ],
+      packageName: "Starter Package",
+      popular: false
+    },
 
     {
       id:"professional",
@@ -206,62 +206,57 @@ const page = () => {
     email: Yup.string().email("Invalid email").required("Enter your email"),
   })
 
-  const onSubmit = async (values, { resetForm }) => {
-    try {
-      setLoading(true)
-
-      await emailjs.sendForm(
-        'service_x7b7qei',
-        'template_0ds7q6l',
-        formRef.current,
-        '5NYUNk6egOmHicaIZ'
-      )
-      alert(`Request Submitted Successfully`)
-      setIsPackageSelect(false)
-    } catch (error) {
-      console.error("Email sending error:", error)
-      alert(
-        error?.text ||
-        error?.message ||
-        JSON.stringify(error)
-      )
-    }
-    
-    finally {
-      setLoading(false)
-      handleCheckout(packagePlane)
-    }
-    resetForm()
-    setSelectedPackage(null)
-    localStorage.removeItem("package-details")
-  }
-const handleCheckout = async (plan) => {
+ const onSubmit = async (values, { resetForm }) => {
   try {
     setLoading(true);
+    await emailjs.sendForm('service_x7b7qei', 'template_0ds7q6l', formRef.current, '5NYUNk6egOmHicaIZ');
+    alert("Request Submitted Successfully");
+    setIsPackageSelect(false);
+    resetForm();
+    setSelectedPackage(null);
+    localStorage.removeItem("package-details");
 
-    const res = await fetch("/api/checkout", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        planId: plan.id.toLowerCase(),
-      }),
-    });
-    
-    const data = await res.json();
-
-    if (data?.url) {
-      window.location.href = data.url;
-    } else {
-      alert("Stripe session not created");
+    if (packagePlane && packagePlane.id !== "enterprise") {
+      await handleCheckout(packagePlane);
     }
-  } catch (err) {
-    console.error(err);
+  } catch (error) {
+    console.error("Email sending error:", error);
+    alert(error?.text || error?.message || JSON.stringify(error));
   } finally {
     setLoading(false);
   }
 };
+
+  const handleCheckout = async (plan) => {
+  if (!plan?.id) {
+    alert("Please select a plan first.");
+    return;
+  }
+  try {
+    setLoading(true);
+    const res = await fetch("/api/checkout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ planId: plan.id }),
+    });
+
+    const data = await res.json();
+
+    if (!res.ok || !data.url) {
+      alert(data.error || "Stripe session not created");
+      return;
+    }
+    window.location.href = data.url;
+  } catch (err) {
+    console.error(err);
+    alert(err.message);
+  } finally {
+    setLoading(false);
+  }
+};
+
+
+
   const services = [
   {
     id: "business-development",
