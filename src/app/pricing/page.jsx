@@ -312,12 +312,11 @@ export default function PricingPage() {
         {/* HERO */}
         <header className="up-hero">
           <h1 className="hx" style={{ "--d": "120ms" }}>
-            Clear pricing for websites, software, automation and marketing.
+            Transparent Pricing. Powerful Digital Solutions.
           </h1>
 
           <p className="hx" style={{ "--d": "240ms" }}>
-            Choose a fixed-price package, or start with a free audit and we
-            will tell you exactly what will move your business forward.
+           Explore flexible pricing for web development, custom software, AI automation, SEO and digital marketing. Choose the right solution to move your business forward—with no hidden costs.
           </p>
 
           <ul className="up-trust hx" style={{ "--d": "360ms" }}>
