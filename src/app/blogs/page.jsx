@@ -1,15 +1,13 @@
-// app/blogs/page.js   (server component)
-import Link from "next/link";
 import { blogs } from "./data.js";
 import SeoSchema from "../components/SeoSchema";
 import { blogIndexSchema, breadcrumbSchema } from "../lib/schema";
-import { getExcerpt, formatDate } from "./utils";
+import BlogExplorer from "./BlogExplorer";
+import { getIndexItems } from "./utils";
 import "./blogs.css";
 
 const description =
   "Practical guides on Next.js, web development, SEO, UI/UX design and AI automation for businesses, written by the UniSoft team.";
 
-// This page had no metadata, so it inherited the homepage canonical/title.
 export const metadata = {
   title: "Blog – Web Development, SEO & AI Insights",
   description,
@@ -25,8 +23,11 @@ export const metadata = {
 };
 
 export default function BlogsPage() {
+  // Only slim metadata is sent to the browser, never full article bodies.
+  const items = getIndexItems(blogs);
+
   return (
-    <section className="blogSection">
+    <main className="jr jr-index">
       <SeoSchema schema={blogIndexSchema(blogs)} />
       <SeoSchema
         schema={breadcrumbSchema([
@@ -35,43 +36,7 @@ export default function BlogsPage() {
         ])}
       />
 
-      <div className="blogBgGlow"></div>
-
-      <div className="blogContainer">
-        <div className="blogHeader">
-          <h1>UniSoft Blogs</h1>
-          <p>Web Development, SEO & Software Insights</p>
-        </div>
-
-        <div className="blogGrid">
-          {blogs.map((blog, index) => (
-            <div
-              key={blog.slug}
-              className="blogCard"
-              style={{ animationDelay: `${index * 0.05}s` }}
-            >
-              <Link href={`/blogs/${blog.slug}`}>
-                <div className="blogCardInner">
-                  {/* real category instead of the hard-coded "Article" */}
-                  <div className="blogTag">{blog.category}</div>
-
-                  <h2>{blog.title}</h2>
-
-                  {/* clean excerpt: no "##", no mid-word cut-off */}
-                  <p>{getExcerpt(blog, 140)}</p>
-
-                  <div className="blogFooter">
-                    {blog.date && (
-                      <time dateTime={blog.date}>{formatDate(blog.date)}</time>
-                    )}
-                    <span>Read article →</span>
-                  </div>
-                </div>
-              </Link>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+      <BlogExplorer items={items} year={new Date().getFullYear()} />
+    </main>
   );
 }

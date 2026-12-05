@@ -62,3 +62,57 @@ export const SERVICE_LINKS = {
   "Software Development": { href: "/services/software-development", label: "software development services" },
   Company: { href: "/services", label: "services" },
 };
+
+/* ───────── Additions for the redesigned journal ───────── */
+
+export const CATEGORY_THEMES = {
+  Company: "company",
+  "Web Development": "web",
+  SEO: "seo",
+  "UI/UX Design": "design",
+  "AI & Automation": "ai",
+  "Software Development": "software",
+};
+
+export const getTheme = (category) => CATEGORY_THEMES[category] || "default";
+
+export const slugify = (text) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+// Uses blog.readTime when present, otherwise estimates from word count
+export function getReadTime(blog) {
+  if (blog.readTime) return blog.readTime;
+  const words = blog.content.trim().split(/\s+/).length;
+  return `${Math.max(1, Math.round(words / 220))} min read`;
+}
+
+// "## Heading" lines (outside code fences) -> table of contents entries
+export function getHeadings(content) {
+  const body = content.replace(/```[\s\S]*?```/g, "");
+  return [...body.matchAll(/^##\s+(.+)$/gm)].map((m) => {
+    const text = stripMarkdown(m[1].replace(/\[([^\]]+)\]\([^)]*\)/g, "$1"));
+    return { text, id: slugify(text) };
+  });
+}
+
+// Slim, serialisable list for the client component. The full article bodies
+// stay on the server, which keeps the /blogs JS payload small.
+export function getIndexItems(blogs) {
+  return blogs.map((blog) => {
+    const excerpt = getExcerpt(blog, 170);
+    return {
+      slug: blog.slug,
+      title: blog.title,
+      category: blog.category,
+      date: blog.date || null,
+      readTime: getReadTime(blog),
+      excerpt,
+      haystack: `${blog.title} ${blog.category} ${excerpt} ${stripMarkdown(
+        blog.content
+      ).slice(0, 1200)}`.toLowerCase(),
+    };
+  });
+}
