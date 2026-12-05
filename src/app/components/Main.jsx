@@ -20,7 +20,7 @@ const SHOW = {
 
 // TODO: one source of truth. These must match /about, /portfolio and /ceo
 // (About says 50+ projects / 30+ clients, CEO says 30+ clients).
-const STATS = { projects: "50+", clients: "30+", years: "3+" };
+const STATS = { projects: "100+", clients: "30+", years: "3+" };
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -547,8 +547,8 @@ const Main = () => {
             <div className="mainFounderImgBox">
               {/* TODO: add the file's real width/height (or switch to next/image) to prevent layout shift */}
               <img
-                src="/assets/ceoo.jpeg"
-                alt="Roshaan Ahmad, Founder & CEO of UniSoft"
+                src="/assets/shoaibceo.png"
+                alt="Shoaib Ajmal, Founder & CEO of UniSoft"
                 className="mainFounderImg"
                 loading="lazy"
                 decoding="async"
@@ -562,10 +562,10 @@ const Main = () => {
             </div>
             <div className="mainFounderContent">
               <span className="mainEyebrow">Meet Our Founder</span>
-              <h2>Roshaan Ahmad</h2>
+              <h2>Shoaib Ajmal</h2>
               <h5>CEO &amp; Full Stack Developer</h5>
               <p>
-                With {STATS.years} years of experience in software development and automation, Roshaan leads
+                With {STATS.years} years of experience in software development and automation, Shoaib leads
                 UniSoft with a vision to empower businesses through technology and innovation.
               </p>
               <div className="mainFounderBullets">
@@ -585,7 +585,7 @@ const Main = () => {
               <div className="mainFounderSocials">
                 {[
                   ["ri-whatsapp-fill", "https://wa.me/923148588707", "Chat with UniSoft on WhatsApp"],
-                  ["ri-linkedin-fill", "https://www.linkedin.com/in/roshaan-ahmad-35056b41b/", "Roshaan Ahmad on LinkedIn"],
+                  ["ri-linkedin-fill", "https://www.linkedin.com/in/shoaib-ajmal-7a877239a/", "Shoaib Ajmal on LinkedIn"],
                   ["ri-facebook-fill", "https://www.facebook.com/profile.php?id=61568003026936", "UniSoft on Facebook"],
                   ["ri-instagram-line", "https://www.instagram.com/unisoftpvt", "UniSoft on Instagram"],
                   ["ri-github-fill", "https://github.com/unisoftpvt", "UniSoft on GitHub"],
@@ -604,7 +604,7 @@ const Main = () => {
               </div>
               {/* NEW: the homepage never linked to the /ceo page */}
               <Link href="/ceo" className="mainBtnSecondary">
-                View Roshaan&apos;s full profile
+                View Shoaib&apos;s full profile
               </Link>
             </div>
           </motion.div>

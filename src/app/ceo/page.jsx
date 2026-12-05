@@ -20,16 +20,16 @@ const SHOW = {
   testimonials: false,
 };
 
-// Use "Dr." only if Roshaan actually holds a doctorate. Keep the name identical on every page.
-const NAME = "Roshaan Ahmad";
+// Use "Dr." only if Shoaib actually holds a doctorate. Keep the name identical on every page.
+const NAME = "Shoaib Ajmad";
 
 // TODO: one source of truth. Make these match the homepage, About and Portfolio pages
 // (currently: home 100+ projects / 50+ clients, About 50+ / 30+, this page 50+ / 500+).
-const STATS = { projects: "10+", clients: "50+", countries: "5+", years: "3+" };
+const STATS = { projects: "100+", clients: "30+", countries: "3+", years: "3+" };
 
 const title = `${NAME} – Founder & CEO`; // layout.js title template adds " | UniSoft"
 const description =
-  "Roshaan Ahmad is the founder and CEO of UniSoft, a software development, SEO and AI automation agency. Read his background and the projects he has led.";
+  "Shoaib Ajmad is the founder and CEO of UniSoft, a software development, SEO and AI automation agency. Read his background and the projects he has led.";
 
 export const metadata = {
   title,
@@ -37,8 +37,8 @@ export const metadata = {
   alternates: { canonical: "https://unisoftpvt.com/ceo" },
   openGraph: {
     type: "profile",
-    firstName: "Roshaan",
-    lastName: "Ahmad",
+    firstName: "Shoaib",
+    lastName: "Ajmal",
     siteName: "UniSoft",
     title: `${title} | UniSoft`,
     description,
@@ -47,7 +47,7 @@ export const metadata = {
     // Tip: a 1200x630 image crops better on social cards than this portrait.
     images: [
       {
-        url: "https://unisoftpvt.com/assets/ceo.jpeg",
+        url: "https://unisoftpvt.com/assets/shoaibceo.png",
         width: 420,
         height: 500,
         alt: `${NAME}, Founder & CEO of UniSoft`,
@@ -160,17 +160,17 @@ const testimonials = [
   {
     name: "James Carter",
     role: "CEO, TechVentures USA",
-    text: "Roshaan's expertise in software development and SEO transformed our business. Our organic traffic grew by 400% in just 6 months.",
+    text: "Shoaib's expertise in software development and SEO transformed our business. Our organic traffic grew by 400% in just 6 months.",
   },
   {
     name: "Sarah Mitchell",
     role: "Founder, E-Shop UK",
-    text: "Working with Roshaan was a game-changer. His team delivered a world-class e-commerce platform on time and within budget.",
+    text: "Working with Shoaib was a game-changer. His team delivered a world-class e-commerce platform on time and within budget.",
   },
   {
     name: "Ahmed Al-Rashid",
     role: "Director, Gulf Digital Solutions",
-    text: "Exceptional leadership and technical knowledge. Roshaan understands business needs and delivers solutions that actually work.",
+    text: "Exceptional leadership and technical knowledge. Shoaib understands business needs and delivers solutions that actually work.",
   },
 ];
 
@@ -231,10 +231,10 @@ export default function CEOPage() {
                 through cutting-edge software, SEO, and automation solutions.
               </p>
               <div className="ceoSocials">
-                <a href="https://www.linkedin.com/in/roshaan-ahmad-35056b41b/" target="_blank" rel="me noopener noreferrer" className="socialBtn linkedin">
+                <a href="https://www.linkedin.com/in/shoaib-ajmal-7a877239a/" target="_blank" rel="me noopener noreferrer" className="socialBtn linkedin">
                   <i className="ri-linkedin-fill" aria-hidden="true" /> LinkedIn
                 </a>
-                <a href="https://github.com/roshaan-ahmad" target="_blank" rel="me noopener noreferrer" className="socialBtn github">
+                <a href="https://github.com/Shoaib-Ajmal" target="_blank" rel="me noopener noreferrer" className="socialBtn github">
                   <i className="ri-github-fill" aria-hidden="true" /> GitHub
                 </a>
                 {/* was an external link to your own homepage; now a real internal link */}
@@ -254,7 +254,7 @@ export default function CEOPage() {
             <div className="ceoHeroRight">
               <div className="ceoImgWrapper">
                 <Image
-                  src="/assets/ceo.jpeg"
+                  src="/assets/shoaibceo.png"
                   alt={`${NAME}, Founder & CEO of UniSoft`}
                   width={420}
                   height={500}
@@ -282,7 +282,7 @@ export default function CEOPage() {
                 <p>
                   His academic background in Computer Science, combined with real-world expertise in
                   full-stack development, SEO, and AI automation, enables him to bridge the gap between
-                  technology and business outcomes. Roshaan believes that technology should be
+                  technology and business outcomes. Shoaib believes that technology should be
                   accessible, impactful, and transformative for businesses of all sizes.
                 </p>
                 <p>

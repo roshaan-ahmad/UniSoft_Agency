@@ -33,7 +33,7 @@ const validationSchema = Yup.object({
 const infoCards = [
   { icon: "ri-mail-send-line",  label: "Email Us",       value: "unisoftpvt@gmail.com",      href: "mailto:unisoftpvt@gmail.com", color: "#38bdf8" },
   { icon: "ri-phone-line",      label: "Call / WhatsApp", value: "+92 (314) 858-8707",        href: "tel:+923148588707",           color: "#22c55e" },
-  { icon: "ri-map-pin-line",    label: "Headquarters",   value: "Wyoming, USA · Worldwide",   href: "#",                           color: "#a855f7" },
+  { icon: "ri-map-pin-line",    label: "Headquarters",   value: "Lahore, Pakistan · Worldwide",   href: "#",                           color: "#a855f7" },
   { icon: "ri-time-line",       label: "Office Hours",   value: "Mon – Sat, 9 am – 8 pm PKT", href: "#",                           color: "#f59e0b" },
 ]
 

@@ -70,7 +70,7 @@ export default function Footer() {
         <div className="column">
           <h3>Contact</h3>
 
-          <p><i className="fa-solid fa-location-dot"></i> Wyoming, USA</p>
+          <p><i className="fa-solid fa-location-dot"></i> Lahore, Pakistan</p>
           <p><i className="fa-solid fa-phone"></i> +92 (314) 8588707</p>
           <p><i className="fa-solid fa-envelope"></i> unisoftpvt@gmail.com</p>
 

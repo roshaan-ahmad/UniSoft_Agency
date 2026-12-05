@@ -7,7 +7,7 @@ import { teamSchema } from "../lib/schema";
 const teamMembers = [
   {
     id: 1,
-    name: "Johnathan Doe",
+    name: "Wajeeh-ul-Hassan",
     role: "Chief Technology Officer",
     short: "CTO",
     img: "member1",
@@ -17,7 +17,7 @@ const teamMembers = [
 
   {
     id: 2,
-    name: "Roshaan Ahmad",
+    name: "Shoaib Ajmal",
     role: "Chief Executive Officer",
     short: "CEO",
     img: "member2",
