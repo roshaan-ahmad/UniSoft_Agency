@@ -17,7 +17,7 @@ const teamMembers = [
 
   {
     id: 2,
-    name: "Shoaib Ajmal",
+    name: "Roshaan Ahmad",
     role: "Chief Executive Officer",
     short: "CEO",
     img: "member2",
