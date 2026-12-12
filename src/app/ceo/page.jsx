@@ -1,35 +1,162 @@
-// src/app/ceo/page.jsx   (server component)
+// src/app/ceo/page.jsx
 import Image from "next/image";
 import Link from "next/link";
 import "../../app/ceo/ceo.css";
 import SeoSchema from "../components/SeoSchema";
 import { ceoSchema, breadcrumbSchema } from "../lib/schema";
 
-/* =========================================================
-   TRUST SWITCHES
-   These sections contain claims I could not verify and that have no proof
-   links (awards, press, talks, research, testimonials). They are OFF by default.
-   Turn one ON only after adding a real, checkable source for every item in it
-   (article URL, award page, conference page, DOI, named client who agrees).
-========================================================= */
-const SHOW = {
-  awards: false,
-  speaking: false,
-  media: false,
-  research: false,
-  testimonials: false,
-};
-
-// Use "Dr." only if Roshaan actually holds a doctorate. Keep the name identical on every page.
 const NAME = "Roshaan Ahmad";
+const ROLE = "Founder & CEO, UniSoft Pvt Ltd";
 
-// TODO: one source of truth. Make these match the homepage, About and Portfolio pages
-// (currently: home 100+ projects / 50+ clients, About 50+ / 30+, this page 50+ / 500+).
-const STATS = { projects: "100+", clients: "30+", countries: "3+", years: "3+" };
+const STATS = [
+  { value: "100+", label: "Projects delivered", icon: "ri-rocket-line" },
+  { value: "30+", label: "Clients served", icon: "ri-user-heart-line" },
+  { value: "3+", label: "Countries reached", icon: "ri-global-line" },
+  { value: "3+", label: "Years of experience", icon: "ri-time-line" },
+];
 
-const title = `${NAME} – Founder & CEO`; // layout.js title template adds " | UniSoft"
+const SOCIALS = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/roshaan-ahmad-35056b41b/",
+    icon: "ri-linkedin-fill",
+    className: "ceoSocial--linkedin",
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/Roshaan-ahmad",
+    icon: "ri-github-fill",
+    className: "ceoSocial--github",
+  },
+];
+
+const PILLARS = [
+  {
+    number: "01",
+    title: "Mission",
+    icon: "ri-focus-3-line",
+    description:
+      "Help businesses solve meaningful problems through thoughtful software, practical automation and digital experiences that create lasting value.",
+  },
+  {
+    number: "02",
+    title: "Vision",
+    icon: "ri-eye-2-line",
+    description:
+      "Build a future where useful technology is accessible to ambitious businesses, helping teams work smarter and serve their customers better.",
+  },
+  {
+    number: "03",
+    title: "Values",
+    icon: "ri-shield-star-line",
+    description:
+      "Lead with integrity, stay curious, communicate clearly and measure success by the real value delivered to the people we work with.",
+  },
+];
+
+const JOURNEY = [
+  {
+    year: "The beginning",
+    title: "A curiosity for technology",
+    description:
+      "A passion for problem-solving and building useful digital experiences became the foundation for a career in technology.",
+    icon: "ri-code-s-slash-line",
+  },
+  {
+    year: "Professional growth",
+    title: "From development to digital solutions",
+    description:
+      "Expanding beyond code into user experience, search visibility, business processes and the needs behind each project.",
+    icon: "ri-line-chart-line",
+  },
+  {
+    year: "Building UniSoft",
+    title: "Turning ideas into a team mission",
+    description:
+      "Establishing UniSoft to bring software development and digital growth capabilities together under one technology partner.",
+    icon: "ri-building-4-line",
+  },
+  {
+    year: "The next chapter",
+    title: "Exploring intelligent automation",
+    description:
+      "Continuing to explore AI, connected workflows and practical automation that help businesses reduce repetitive work.",
+    icon: "ri-sparkling-2-line",
+  },
+];
+
+const CAPABILITIES = [
+  {
+    category: "Engineering",
+    icon: "ri-code-box-line",
+    items: ["Full-stack web development", "React & Next.js", "Node.js & APIs", "Database design"],
+  },
+  {
+    category: "Intelligent systems",
+    icon: "ri-robot-2-line",
+    items: ["AI agents & chatbots", "Workflow automation", "WhatsApp integrations", "Business process automation"],
+  },
+  {
+    category: "Digital growth",
+    icon: "ri-line-chart-line",
+    items: ["Technical SEO", "Google & Meta Ads", "Analytics & optimization", "Digital strategy"],
+  },
+  {
+    category: "Product experience",
+    icon: "ri-layout-masonry-line",
+    items: ["UI/UX design", "Responsive interfaces", "Product prototyping", "Conversion-focused design"],
+  },
+];
+
+const PROJECTS = [
+  {
+    number: "01",
+    type: "Web platform",
+    title: "UniSoft Digital Platform",
+    description:
+      "A digital home for UniSoft, presenting its services, capabilities and ways for businesses to start a conversation.",
+    stack: ["Next.js", "React", "SEO"],
+    href: "https://unisoftpvt.com",
+    linkLabel: "Visit UniSoft",
+    visual: "projectVisual--blue",
+    icon: "ri-window-line",
+  },
+  {
+    number: "02",
+    type: "Business intelligence",
+    title: "MASAR Destination Dashboard",
+    description:
+      "A dashboard experience focused on operational visibility, live information and clear presentation of business data.",
+    stack: ["HTML", "CSS", "JavaScript", "API integration"],
+    href: null,
+    linkLabel: null,
+    visual: "projectVisual--violet",
+    icon: "ri-dashboard-3-line",
+  },
+  {
+    number: "03",
+    type: "Education technology",
+    title: "School Management Solutions",
+    description:
+      "Digital workflows for school operations, including student records, attendance processes and connected information.",
+    stack: [".NET", "SQL Server", "Next.js"],
+    href: null,
+    linkLabel: null,
+    visual: "projectVisual--cyan",
+    icon: "ri-graduation-cap-line",
+  },
+];
+
+const SECTION_LINKS = [
+  ["About", "#about"],
+  ["Journey", "#journey"],
+  ["Expertise", "#expertise"],
+  ["Projects", "#projects"],
+];
+
+const title = `${NAME} | Founder & CEO of UniSoft`;
 const description =
-  "Roshaan Ahmad is the founder and CEO of UniSoft, a software development, SEO and AI automation agency. Read his background and the projects he has led.";
+  "Meet Roshaan Ahmad, Founder and CEO of UniSoft. Explore his approach to software development, AI automation, digital growth and building useful technology.";
 
 export const metadata = {
   title,
@@ -38,166 +165,109 @@ export const metadata = {
   openGraph: {
     type: "profile",
     firstName: "Roshaan",
-    lastName: "Ajmal",
+    lastName: "Ahmad",
     siteName: "UniSoft",
-    title: `${title} | UniSoft`,
+    title,
     description,
     url: "https://unisoftpvt.com/ceo",
-    // Absolute URL: a relative path resolves to localhost unless metadataBase is set.
-    // Tip: a 1200x630 image crops better on social cards than this portrait.
     images: [
       {
-        url: "https://unisoftpvt.com/assets/Roshaanceo.png",
+        url: "https://unisoftpvt.com/assets/UniSoft_CEO_Roshaan.png",
         width: 420,
         height: 500,
-        alt: `${NAME}, Founder & CEO of UniSoft`,
+        alt: `${NAME}, ${ROLE}`,
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["https://unisoftpvt.com/assets/UniSoft_CEO_Roshaan.png"],
+  },
 };
 
-const skills = [
-  { icon: "ri-code-s-slash-line", label: "Full-Stack Development", level: 95 },
-  { icon: "ri-search-line", label: "SEO & Digital Marketing", level: 92 },
-  { icon: "ri-robot-line", label: "AI & Automation", level: 88 },
-  { icon: "ri-layout-4-line", label: "UI/UX Design", level: 85 },
-  { icon: "ri-line-chart-line", label: "Business Strategy", level: 90 },
-  { icon: "ri-cloud-line", label: "Cloud & DevOps", level: 80 },
-];
+function SectionHeading({ eyebrow, title, description, index }) {
+  return (
+    <div className="ceoSectionHeading">
+      <div className="ceoEyebrow">
+        <span className="ceoEyebrowDot" />
+        {eyebrow}
+        {index && <span className="ceoEyebrowIndex">{index}</span>}
+      </div>
+      <h2>{title}</h2>
+      {description && <p>{description}</p>}
+    </div>
+  );
+}
 
-// TODO: use real, linkable employer names. These read as placeholders to Google and to visitors.
-const experience = [
-  {
-    year: "2022 — Present",
-    role: "Founder & CEO",
-    company: "UniSoft Pvt Ltd",
-    desc: `Founded and scaled UniSoft into a full-service software & digital marketing agency serving clients globally. Led ${STATS.projects} successful projects across web development, SEO, and automation.`,
-  },
-  {
-    year: "2020 — 2022",
-    role: "Senior Software Engineer",
-    company: "Tech Solutions Inc.",
-    desc: "Led development of enterprise-grade web applications using React, Node.js, and cloud infrastructure. Managed a team of 8 developers.",
-  },
-  {
-    year: "2018 — 2020",
-    role: "SEO & Growth Specialist",
-    company: "Digital Ventures",
-    desc: "Drove organic traffic growth of 300% for 20+ clients through technical SEO, content strategy, and link building campaigns.",
-  },
-  {
-    year: "2016 — 2018",
-    role: "Junior Web Developer",
-    company: "StartUp Hub",
-    desc: "Built responsive websites and e-commerce platforms. Gained expertise in JavaScript, PHP, and WordPress development.",
-  },
-];
+function ArrowIcon() {
+  return <i className="ri-arrow-up-right-line" aria-hidden="true" />;
+}
 
-const achievements = [
-  { icon: "ri-trophy-line", title: `${STATS.projects} Projects Delivered`, desc: `Successfully delivered ${STATS.projects} software and digital marketing projects globally.` },
-  { icon: "ri-user-star-line", title: `${STATS.clients} Clients Served`, desc: `Helped ${STATS.clients} businesses grow their online presence and revenue.` },
-  { icon: "ri-global-line", title: `${STATS.countries} Countries Reached`, desc: `UniSoft services are trusted by clients across ${STATS.countries} countries worldwide.` },
-  { icon: "ri-star-line", title: "98% Client Satisfaction", desc: "Consistently maintained a 98% client satisfaction rate across all projects." },
-];
+function ProjectCard({ project }) {
+  return (
+    <article className="ceoProjectCard">
+      <div className={`ceoProjectVisual ${project.visual}`}>
+        <div className="ceoProjectVisualTop">
+          <span>{project.type}</span>
+          <span>{project.number}</span>
+        </div>
+        <div className="ceoProjectMockup" aria-hidden="true">
+          <div className="ceoMockupBar">
+            <span />
+            <span />
+            <span />
+          </div>
+          <div className="ceoMockupBody">
+            <div className="ceoMockupSidebar">
+              <span />
+              <span />
+              <span />
+              <span />
+            </div>
+            <div className="ceoMockupContent">
+              <span className="ceoMockupHeading" />
+              <span className="ceoMockupLine" />
+              <span className="ceoMockupLine ceoMockupLine--short" />
+              <div className="ceoMockupTiles">
+                <span />
+                <span />
+                <span />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="ceoProjectIcon">
+          <i className={project.icon} aria-hidden="true" />
+        </div>
+      </div>
 
-// TODO: add a credential/verification URL for each.
-const certifications = [
-  { icon: "ri-google-line", title: "Google Analytics Certified", org: "Google", year: "2023" },
-  { icon: "ri-award-line", title: "AWS Cloud Practitioner", org: "Amazon Web Services", year: "2022" },
-  { icon: "ri-medal-line", title: "Meta Digital Marketing", org: "Meta Blueprint", year: "2023" },
-  { icon: "ri-code-box-line", title: "Full-Stack Web Development", org: "freeCodeCamp", year: "2021" },
-];
-
-// TODO: link each project to a live URL or a /portfolio case study, and source the "200%" claim.
-const projects = [
-  {
-    title: "UniSoft Agency Platform",
-    tag: "SaaS",
-    desc: "Built a full-scale agency management platform with client portals, project tracking, and automated reporting.",
-    tech: ["Next.js", "MongoDB", "Node.js"],
-  },
-  {
-    title: "E-Commerce SEO Suite",
-    tag: "SEO Tool",
-    desc: "Developed an AI-powered SEO audit and optimization tool that increased client rankings by 200% on average.",
-    tech: ["React", "Python", "OpenAI API"],
-  },
-  {
-    title: "Business Automation System",
-    tag: "Automation",
-    desc: "Created an end-to-end business automation system integrating CRM, invoicing, and email marketing workflows.",
-    tech: ["Node.js", "Zapier API", "MongoDB"],
-  },
-  {
-    title: "Multi-Vendor Marketplace",
-    tag: "E-Commerce",
-    desc: "Designed and developed a scalable multi-vendor marketplace with real-time inventory and payment processing.",
-    tech: ["Next.js", "Stripe", "PostgreSQL"],
-  },
-];
-
-/* ---- Unverified sections (hidden unless SHOW.<name> = true) ---- */
-
-const awards = [
-  { icon: "ri-trophy-fill", title: "Best Tech Startup 2023", org: "Pakistan Tech Awards" },
-  { icon: "ri-star-fill", title: "Top Digital Agency 2022", org: "Digital Excellence Awards" },
-  { icon: "ri-medal-2-fill", title: "Innovation Leader Award", org: "South Asia Business Summit" },
-];
-
-const speaking = [
-  { event: "Pakistan Tech Summit 2023", topic: "AI & The Future of Software Development", location: "Lahore, Pakistan" },
-  { event: "Digital Marketing Conference 2022", topic: "SEO Strategies for 2023 and Beyond", location: "Karachi, Pakistan" },
-  { event: "Startup Expo 2022", topic: "Building a Tech Agency from Scratch", location: "Islamabad, Pakistan" },
-];
-
-const media = [
-  { outlet: "Dawn News Tech", title: "UniSoft CEO on Pakistan's Growing Tech Industry", year: "2023" },
-  { outlet: "The News International", title: "Young Entrepreneurs Transforming Digital Pakistan", year: "2023" },
-  { outlet: "TechJuice", title: "UniSoft: A Rising Star in Software Development", year: "2022" },
-];
-
-const testimonials = [
-  {
-    name: "James Carter",
-    role: "CEO, TechVentures USA",
-    text: "Roshaan's expertise in software development and SEO transformed our business. Our organic traffic grew by 400% in just 6 months.",
-  },
-  {
-    name: "Sarah Mitchell",
-    role: "Founder, E-Shop UK",
-    text: "Working with Roshaan was a game-changer. His team delivered a world-class e-commerce platform on time and within budget.",
-  },
-  {
-    name: "Ahmed Al-Rashid",
-    role: "Director, Gulf Digital Solutions",
-    text: "Exceptional leadership and technical knowledge. Roshaan understands business needs and delivers solutions that actually work.",
-  },
-];
-
-// Needs a real URL (DOI / journal page) for every entry; "#" links are broken links.
-const research = [
-  {
-    title: "AI-Driven SEO: The Next Frontier in Digital Marketing",
-    journal: "International Journal of Digital Innovation",
-    year: "2023",
-    link: "#",
-  },
-  {
-    title: "Scalable Architecture Patterns for Modern Web Applications",
-    journal: "Software Engineering Review",
-    year: "2022",
-    link: "#",
-  },
-];
-
-const journey = [
-  { year: "2016", title: "The Beginning", desc: "Started coding at age 18, self-taught web development and fell in love with building digital products." },
-  { year: "2018", title: "First Professional Role", desc: "Joined a startup as a junior developer, quickly rising through the ranks due to exceptional problem-solving skills." },
-  { year: "2020", title: "SEO Mastery", desc: "Discovered the power of SEO and digital marketing, helping businesses achieve 10x organic growth." },
-  { year: "2022", title: "Founded UniSoft", desc: "Launched UniSoft Pvt Ltd with a vision to provide world-class software and digital marketing services." },
-  { year: "2023", title: "Global Expansion", desc: `Expanded UniSoft's reach to ${STATS.countries} countries, serving ${STATS.clients} clients with a team of expert professionals.` },
-  { year: "2024", title: "AI Integration", desc: "Pioneered AI-powered automation solutions, positioning UniSoft at the forefront of the next tech revolution." },
-];
+      <div className="ceoProjectInfo">
+        <h3>{project.title}</h3>
+        <p>{project.description}</p>
+        <div className="ceoTagList">
+          {project.stack.map((item) => (
+            <span key={item}>{item}</span>
+          ))}
+        </div>
+        {project.href ? (
+          <a
+            className="ceoProjectLink"
+            href={project.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {project.linkLabel}
+            <ArrowIcon />
+          </a>
+        ) : (
+          <span className="ceoProjectPrivate">Selected project experience</span>
+        )}
+      </div>
+    </article>
+  );
+}
 
 export default function CEOPage() {
   return (
@@ -211,318 +281,316 @@ export default function CEOPage() {
       />
 
       <main className="ceoPage">
-        {/* BACKGROUND */}
-        <div className="ceoGradient" />
-        <div className="ceoGridBg" />
+        <a className="ceoSkipLink" href="#main-content">
+          Skip to content
+        </a>
 
-        <div className="ceoContainer">
+        <div className="ceoAtmosphere" aria-hidden="true">
+          <span className="ceoOrb ceoOrb--one" />
+          <span className="ceoOrb ceoOrb--two" />
+          <span className="ceoGridPattern" />
+        </div>
 
-          {/* ── HERO ── */}
-          <section className="ceoHero">
-            <div className="ceoHeroLeft">
-              <span className="ceoBadge">👨‍💼 FOUNDER & CEO — UNISOFT PVT LTD</span>
-              <h1>{NAME}</h1>
-              <p className="ceoTagline">
-                Visionary Tech Entrepreneur · Software Architect · SEO Expert · Digital Transformation Leader
+        <div className="ceoContainer" id="main-content">
+          <section className="ceoHero" aria-labelledby="ceo-title">
+            <div className="ceoHeroCopy ceoReveal ceoReveal--left">
+              <div className="ceoAvailability">
+                <span className="ceoAvailabilityPulse" />
+                Founder-led. Technology-focused.
+              </div>
+
+              <p className="ceoHeroKicker">THE PERSON BEHIND UNISOFT</p>
+              <h1 id="ceo-title">
+                Building what&apos;s
+                <span> next in digital.</span>
+                <em>{NAME}</em>
+              </h1>
+
+              <p className="ceoHeroRole">{ROLE}</p>
+              <p className="ceoHeroDescription">
+                I bring technology and business thinking together to create
+                digital products, intelligent workflows and experiences that
+                help businesses move forward.
               </p>
-              <p className="ceoIntro">
-                Founder and CEO of UniSoft Pvt Ltd, {NAME} is a passionate technologist and
-                business strategist who has helped {STATS.clients} businesses worldwide pursue digital excellence
-                through cutting-edge software, SEO, and automation solutions.
-              </p>
-              <div className="ceoSocials">
-                <a href="https://www.linkedin.com/in/roshaan-ahmad-35056b41b/" target="_blank" rel="me noopener noreferrer" className="socialBtn linkedin">
-                  <i className="ri-linkedin-fill" aria-hidden="true" /> LinkedIn
-                </a>
-                <a href="https://github.com/Roshaan-ahmad" target="_blank" rel="me noopener noreferrer" className="socialBtn github">
-                  <i className="ri-github-fill" aria-hidden="true" /> GitHub
-                </a>
-                {/* was an external link to your own homepage; now a real internal link */}
-                <Link href="/portfolio" className="socialBtn portfolio">
-                  <i className="ri-global-line" aria-hidden="true" /> Portfolio
+
+              <div className="ceoHeroActions">
+                <Link href="/contact" className="ceoButton ceoButton--primary">
+                  Start a conversation <ArrowIcon />
                 </Link>
+                <a href="#about" className="ceoButton ceoButton--secondary">
+                  Discover my story <i className="ri-arrow-down-line" aria-hidden="true" />
+                </a>
               </div>
-              <div className="ceoStats">
-                {[[STATS.projects, "Projects"], [STATS.clients, "Clients"], [STATS.countries, "Countries"], [STATS.years, "Years Exp"]].map(([n, l]) => (
-                  <div className="ceoStatItem" key={l}>
-                    <strong>{n}</strong>
-                    <span>{l}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="ceoHeroRight">
-              <div className="ceoImgWrapper">
-                <Image
-                  src="/assets/UniSoft_CEO_Roshaan.png"
-                  alt={`${NAME}, Founder & CEO of UniSoft`}
-                  width={420}
-                  height={500}
-                  className="ceoPhoto"
-                  priority
-                />
-                <div className="ceoImgGlow" />
-              </div>
-            </div>
-          </section>
 
-          {/* ── BIOGRAPHY ── */}
-          <section className="ceoSection">
-            <div className="sectionLabel"><i className="ri-user-line" aria-hidden="true" /> Biography</div>
-            <div className="bioGrid">
-              <div className="bioCard">
-                <h2>About {NAME}</h2>
-                <p>
-                  {NAME} is a technology entrepreneur and the driving force behind
-                  UniSoft Pvt Ltd. With over {STATS.years} years of hands-on experience in software engineering,
-                  digital marketing, and business strategy, he has established himself as
-                  an innovative tech leader.
-                </p>
-                {/* TODO: name the degree and university. "Academic background in Computer Science" is unverifiable as written. */}
-                <p>
-                  His academic background in Computer Science, combined with real-world expertise in
-                  full-stack development, SEO, and AI automation, enables him to bridge the gap between
-                  technology and business outcomes. Roshaan believes that technology should be
-                  accessible, impactful, and transformative for businesses of all sizes.
-                </p>
-                <p>
-                  Under his leadership, UniSoft has grown from a small startup to an
-                  agency serving clients across {STATS.countries} countries, delivering measurable results through
-                  innovative digital solutions.
-                </p>
-                <p>
-                  Explore the <Link href="/services">services UniSoft offers</Link>, see
-                  recent <Link href="/portfolio">portfolio projects</Link>, or read the
-                  team's <Link href="/blogs">latest articles</Link>.
-                </p>
-              </div>
-              <div className="missionVisionGrid">
-                <div className="mvCard mission">
-                  <i className="ri-focus-3-line" aria-hidden="true" />
-                  <h3>Mission</h3>
-                  <p>To empower businesses worldwide with innovative software solutions, data-driven SEO strategies, and intelligent automation that drive sustainable growth and digital excellence.</p>
-                </div>
-                <div className="mvCard vision">
-                  <i className="ri-eye-line" aria-hidden="true" />
-                  <h3>Vision</h3>
-                  <p>To become the world's most trusted technology partner, transforming how businesses operate and compete in the digital age through cutting-edge software and AI-powered solutions.</p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* ── JOURNEY ── */}
-          <section className="ceoSection">
-            <div className="sectionLabel"><i className="ri-map-pin-time-line" aria-hidden="true" /> Journey</div>
-            <h2 className="sectionTitle">The Road to UniSoft</h2>
-            <div className="timeline">
-              {journey.map((item) => (
-                <div className="timelineItem" key={item.year}>
-                  <div className="timelineYear">{item.year}</div>
-                  <div className="timelineDot" />
-                  <div className="timelineContent">
-                    <h4>{item.title}</h4>
-                    <p>{item.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* ── EXPERIENCE ── */}
-          <section className="ceoSection">
-            <div className="sectionLabel"><i className="ri-briefcase-line" aria-hidden="true" /> Professional Experience</div>
-            <h2 className="sectionTitle">Work History</h2>
-            <div className="expGrid">
-              {experience.map((exp) => (
-                <div className="expCard" key={exp.role}>
-                  <span className="expYear">{exp.year}</span>
-                  <h3>{exp.role}</h3>
-                  <span className="expCompany"><i className="ri-building-line" aria-hidden="true" /> {exp.company}</span>
-                  <p>{exp.desc}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* ── SKILLS ── */}
-          <section className="ceoSection">
-            <div className="sectionLabel"><i className="ri-tools-line" aria-hidden="true" /> Skills</div>
-            <h2 className="sectionTitle">Technical Expertise</h2>
-            <div className="skillsGrid">
-              {skills.map((s) => (
-                <div className="skillCard" key={s.label}>
-                  <div className="skillTop">
-                    <i className={s.icon} aria-hidden="true" />
-                    <span>{s.label}</span>
-                    <strong>{s.level}%</strong>
-                  </div>
-                  <div className="skillBar">
-                    <div className="skillFill" style={{ width: `${s.level}%` }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* ── ACHIEVEMENTS ── */}
-          <section className="ceoSection">
-            <div className="sectionLabel"><i className="ri-trophy-line" aria-hidden="true" /> Achievements</div>
-            <h2 className="sectionTitle">Key Milestones</h2>
-            <div className="achieveGrid">
-              {achievements.map((a) => (
-                <div className="achieveCard" key={a.title}>
-                  <i className={a.icon} aria-hidden="true" />
-                  <h3>{a.title}</h3>
-                  <p>{a.desc}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* ── CERTIFICATIONS ── */}
-          <section className="ceoSection">
-            <div className="sectionLabel"><i className="ri-award-line" aria-hidden="true" /> Certifications</div>
-            <h2 className="sectionTitle">Professional Certifications</h2>
-            <div className="certGrid">
-              {certifications.map((c) => (
-                <div className="certCard" key={c.title}>
-                  <i className={c.icon} aria-hidden="true" />
-                  <div>
-                    <h4>{c.title}</h4>
-                    <span>{c.org} · {c.year}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* ── PROJECTS ── */}
-          <section className="ceoSection">
-            <div className="sectionLabel"><i className="ri-code-box-line" aria-hidden="true" /> Projects</div>
-            <h2 className="sectionTitle">Featured Projects</h2>
-            <div className="projectsGrid">
-              {projects.map((p) => (
-                <div className="projectCard" key={p.title}>
-                  <span className="projectTag">{p.tag}</span>
-                  <h3>{p.title}</h3>
-                  <p>{p.desc}</p>
-                  <div className="techTags">
-                    {p.tech.map((t) => <span key={t}>{t}</span>)}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* ── AWARDS (off until verified) ── */}
-          {SHOW.awards && (
-            <section className="ceoSection">
-              <div className="sectionLabel"><i className="ri-medal-line" aria-hidden="true" /> Awards</div>
-              <h2 className="sectionTitle">Recognition & Honors</h2>
-              <div className="awardsGrid">
-                {awards.map((a) => (
-                  <div className="awardCard" key={a.title}>
-                    <i className={a.icon} aria-hidden="true" />
-                    <h3>{a.title}</h3>
-                    <span>{a.org}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* ── SPEAKING (off until verified) ── */}
-          {SHOW.speaking && (
-            <section className="ceoSection">
-              <div className="sectionLabel"><i className="ri-mic-line" aria-hidden="true" /> Speaking Engagements</div>
-              <h2 className="sectionTitle">Conferences & Talks</h2>
-              <div className="speakingList">
-                {speaking.map((s) => (
-                  <div className="speakingCard" key={s.event}>
-                    <i className="ri-presentation-line" aria-hidden="true" />
-                    <div>
-                      <h4>{s.event}</h4>
-                      <p>“{s.topic}”</p>
-                      <span><i className="ri-map-pin-line" aria-hidden="true" /> {s.location}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* ── MEDIA (off until verified) ── */}
-          {SHOW.media && (
-            <section className="ceoSection">
-              <div className="sectionLabel"><i className="ri-newspaper-line" aria-hidden="true" /> Media Mentions</div>
-              <h2 className="sectionTitle">Press & Media</h2>
-              <div className="mediaGrid">
-                {media.map((m) => (
-                  <div className="mediaCard" key={m.title}>
-                    <span className="mediaOutlet">{m.outlet}</span>
-                    <h4>{m.title}</h4>
-                    <span className="mediaYear">{m.year}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* ── RESEARCH (off until every entry has a real link) ── */}
-          {SHOW.research && (
-            <section className="ceoSection">
-              <div className="sectionLabel"><i className="ri-file-paper-2-line" aria-hidden="true" /> Research</div>
-              <h2 className="sectionTitle">Publications & Research</h2>
-              <div className="researchList">
-                {research.map((r) => (
-                  <a href={r.link} target="_blank" rel="noopener noreferrer" className="researchCard" key={r.title}>
-                    <i className="ri-article-line" aria-hidden="true" />
-                    <div>
-                      <h4>{r.title}</h4>
-                      <span>{r.journal} · {r.year}</span>
-                    </div>
-                    <i className="ri-external-link-line researchArrow" aria-hidden="true" />
+              <div className="ceoSocialRow" aria-label="Social profiles">
+                {SOCIALS.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    className={`ceoSocial ${social.className}`}
+                    aria-label={`Visit ${NAME} on ${social.label}`}
+                  >
+                    <i className={social.icon} aria-hidden="true" />
+                    <span>{social.label}</span>
+                    <ArrowIcon />
                   </a>
                 ))}
+                <Link href="/portfolio" className="ceoSocial ceoSocial--portfolio">
+                  <i className="ri-global-line" aria-hidden="true" />
+                  <span>Portfolio</span>
+                  <ArrowIcon />
+                </Link>
               </div>
-            </section>
-          )}
+            </div>
 
-          {/* ── TESTIMONIALS (off until real, named, approved) ── */}
-          {SHOW.testimonials && (
-            <section className="ceoSection">
-              <div className="sectionLabel"><i className="ri-chat-quote-line" aria-hidden="true" /> Testimonials</div>
-              <h2 className="sectionTitle">What Clients Say</h2>
-              <div className="testimonialsGrid">
-                {testimonials.map((t) => (
-                  <div className="testimonialCard" key={t.name}>
-                    <i className="ri-double-quotes-l quoteIcon" aria-hidden="true" />
-                    <p>“{t.text}”</p>
-                    <div className="testimonialAuthor">
-                      <strong>{t.name}</strong>
-                      <span>{t.role}</span>
-                    </div>
-                  </div>
-                ))}
+            <div className="ceoHeroVisual ceoReveal ceoReveal--right">
+              <div className="ceoPortraitHalo ceoPortraitHalo--outer" />
+              <div className="ceoPortraitHalo ceoPortraitHalo--inner" />
+              <div className="ceoPortraitFrame">
+                <Image
+                  src="/assets/UniSoft_CEO_Roshaan.png"
+                  alt={`${NAME}, Founder and CEO of UniSoft`}
+                  width={420}
+                  height={500}
+                  priority
+                  className="ceoPhoto"
+                  sizes="(max-width: 760px) 78vw, (max-width: 1100px) 42vw, 440px"
+                />
               </div>
-            </section>
-          )}
-
-          {/* ── CTA ── */}
-          <section className="ceoCTA">
-            <h2>Let’s Build Something Great Together</h2>
-            <p>Ready to transform your business with world-class software and digital solutions?</p>
-            <div className="ctaBtns">
-              <Link href="/contact" className="ctaPrimary">
-                <i className="ri-mail-line" aria-hidden="true" /> Get In Touch
-              </Link>
-              <Link href="/services" className="ctaSecondary">
-                <i className="ri-arrow-right-line" aria-hidden="true" /> Explore Services
-              </Link>
+              <div className="ceoFloatingCard ceoFloatingCard--top">
+                <span className="ceoFloatingIcon"><i className="ri-lightbulb-flash-line" /></span>
+                <span><strong>Think.</strong><small>Build with purpose.</small></span>
+              </div>
+              <div className="ceoFloatingCard ceoFloatingCard--bottom">
+                <span className="ceoFloatingIcon ceoFloatingIcon--green"><i className="ri-code-s-slash-line" /></span>
+                <span><strong>Make it real.</strong><small>Technology that works.</small></span>
+              </div>
+              <div className="ceoPortraitCaption">
+                <span className="ceoCaptionLine" />
+                <span>Leadership · Engineering · Innovation</span>
+              </div>
             </div>
           </section>
 
+          <nav className="ceoQuickNav ceoQuickNav--underHero" aria-label="CEO page navigation">
+            <Link href="/" className="ceoBrand">
+              <span className="ceoBrandMark">
+                <i className="ri-flashlight-line" aria-hidden="true" />
+              </span>
+              <span>UniSoft<span className="ceoBrandDot">.</span></span>
+            </Link>
+            <div className="ceoQuickNavLinks">
+              {SECTION_LINKS.map(([label, href]) => (
+                <a href={href} key={href}>{label}</a>
+              ))}
+            </div>
+            <Link href="/contact" className="ceoNavCta">
+              Let&apos;s talk <ArrowIcon />
+            </Link>
+          </nav>
+
+          <section className="ceoGallerySection ceoSection" id="gallery">
+            <SectionHeading
+              eyebrow="Inside the journey"
+              title={<>A closer look at the person<br /><span>behind the work.</span></>}
+              description="A personal gallery featuring the founder and the work behind UniSoft. More moments can be added as new photos become available."
+              index="05"
+            />
+            <div className="ceoGalleryGrid">
+              <figure className="ceoGalleryFeature">
+                <Image
+                  src="/assets/UniSoft_CEO_Roshaan.png"
+                  alt="Roshaan Ahmad, Founder and CEO of UniSoft"
+                  fill
+                  sizes="(max-width: 760px) 100vw, 58vw"
+                  className="ceoGalleryImage"
+                />
+                <figcaption>
+                  <span>01 / Founder portrait</span>
+                  <strong>Roshaan Ahmad</strong>
+                </figcaption>
+              </figure>
+              <div className="ceoGallerySide">
+                <div className="ceoGalleryNote ceoGalleryNote--blue">
+                  <span className="ceoGalleryNoteIcon"><i className="ri-lightbulb-flash-line" /></span>
+                  <span className="ceoGalleryNoteLabel">Ideas into impact</span>
+                  <strong>Think clearly.<br />Build purposefully.</strong>
+                  <small>Leadership · Engineering · Innovation</small>
+                </div>
+                <div className="ceoGalleryNote ceoGalleryNote--violet">
+                  <span className="ceoGalleryNoteIcon"><i className="ri-building-2-line" /></span>
+                  <span className="ceoGalleryNoteLabel">The UniSoft mindset</span>
+                  <strong>Technology that<br />moves business forward.</strong>
+                  <small>People · Products · Progress</small>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="ceoStats ceoReveal" aria-label="UniSoft highlights">
+            {STATS.map((stat, index) => (
+              <div className="ceoStat" key={stat.label}>
+                <span className="ceoStatIcon"><i className={stat.icon} aria-hidden="true" /></span>
+                <span className="ceoStatValue">{stat.value}</span>
+                <span className="ceoStatLabel">{stat.label}</span>
+                <span className="ceoStatIndex">0{index + 1}</span>
+              </div>
+            ))}
+          </section>
+
+          <section className="ceoSection ceoAboutSection" id="about">
+            <div className="ceoAboutIntro ceoReveal ceoReveal--left">
+              <SectionHeading
+                eyebrow="A little about me"
+                title={<>Technology is the tool.<br /><span>Impact is the goal.</span></>}
+                description="Good technology should make complicated things feel simple. That belief shapes how I approach every product, partnership and problem."
+                index="01"
+              />
+              <div className="ceoAboutText">
+                <p>
+                  I&apos;m {NAME}, Founder and CEO of UniSoft. My work sits at
+                  the intersection of software engineering, digital growth and
+                  business problem-solving.
+                </p>
+                <p>
+                  I enjoy understanding how a business works, identifying
+                  where technology can make a difference, and turning that
+                  understanding into practical digital solutions. From web
+                  platforms to AI-powered workflows, the focus stays on
+                  usefulness, clarity and long-term value.
+                </p>
+                <p>
+                  Through UniSoft, I&apos;m building a team and a technology
+                  partner that helps businesses take their next step with
+                  confidence.
+                </p>
+                <Link href="/about" className="ceoTextLink">
+                  More about UniSoft <ArrowIcon />
+                </Link>
+              </div>
+            </div>
+
+            <div className="ceoPillars ceoReveal ceoReveal--right">
+              {PILLARS.map((pillar) => (
+                <article className="ceoPillar" key={pillar.title}>
+                  <div className="ceoPillarTop">
+                    <span className="ceoPillarIcon"><i className={pillar.icon} aria-hidden="true" /></span>
+                    <span className="ceoPillarNumber">{pillar.number}</span>
+                  </div>
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.description}</p>
+                  <span className="ceoPillarAccent" />
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="ceoSection" id="journey">
+            <SectionHeading
+              eyebrow="The journey"
+              title={<>Every meaningful thing<br /><span>starts with a first step.</span></>}
+              description="A continuing journey of learning, building and finding better ways to solve real-world problems."
+              index="02"
+            />
+            <div className="ceoTimeline ceoReveal">
+              {JOURNEY.map((item, index) => (
+                <article className="ceoTimelineItem" key={item.title}>
+                  <div className="ceoTimelineRail">
+                    <span className="ceoTimelineDot"><i className={item.icon} aria-hidden="true" /></span>
+                    {index !== JOURNEY.length - 1 && <span className="ceoTimelineLine" />}
+                  </div>
+                  <div className="ceoTimelineCard">
+                    <span className="ceoTimelineYear">{item.year}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </div>
+                  <span className="ceoTimelineCount">0{index + 1}</span>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="ceoSection" id="expertise">
+            <SectionHeading
+              eyebrow="What I work on"
+              title={<>Ideas need the right<br /><span>tools to become reality.</span></>}
+              description="A connected set of capabilities for building digital products, improving operations and supporting sustainable growth."
+              index="03"
+            />
+            <div className="ceoCapabilityGrid ceoReveal">
+              {CAPABILITIES.map((capability, index) => (
+                <article className="ceoCapabilityCard" key={capability.category}>
+                  <div className="ceoCapabilityHeader">
+                    <span className="ceoCapabilityIcon"><i className={capability.icon} aria-hidden="true" /></span>
+                    <span className="ceoCapabilityNumber">0{index + 1}</span>
+                  </div>
+                  <h3>{capability.category}</h3>
+                  <ul>
+                    {capability.items.map((item) => (
+                      <li key={item}><i className="ri-check-line" aria-hidden="true" />{item}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="ceoSection ceoProjectsSection" id="projects">
+            <div className="ceoProjectsHeading">
+              <SectionHeading
+                eyebrow="Selected work"
+                title={<>Turning ideas into<br /><span>working experiences.</span></>}
+                description="A few examples of the platforms and solutions that reflect the kind of problems I enjoy working on."
+                index="04"
+              />
+              <Link href="/portfolio" className="ceoButton ceoButton--secondary ceoAllProjects">
+                Explore portfolio <ArrowIcon />
+              </Link>
+            </div>
+            <div className="ceoProjectsGrid ceoReveal">
+              {PROJECTS.map((project) => (
+                <ProjectCard project={project} key={project.number} />
+              ))}
+            </div>
+          </section>
+
+          <section className="ceoClosing ceoReveal">
+            <div className="ceoClosingGlow" aria-hidden="true" />
+            <div className="ceoClosingContent">
+              <span className="ceoClosingEyebrow"><i className="ri-sparkling-2-line" /> HAVE AN IDEA IN MIND?</span>
+              <h2>Let&apos;s build something<br /><span>that moves you forward.</span></h2>
+              <p>
+                Whether you&apos;re starting from an idea or improving an
+                existing operation, let&apos;s explore what technology can do.
+              </p>
+              <div className="ceoHeroActions">
+                <Link href="/contact" className="ceoButton ceoButton--light">
+                  Talk to UniSoft <ArrowIcon />
+                </Link>
+                <Link href="/services" className="ceoButton ceoButton--glass">
+                  Explore our services <i className="ri-arrow-right-line" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+            <div className="ceoClosingMark" aria-hidden="true">U<span>.</span></div>
+          </section>
+
+          <footer className="ceoPageFooter">
+            <Link href="/" className="ceoBrand">
+              <span className="ceoBrandMark"><i className="ri-flashlight-line" aria-hidden="true" /></span>
+              <span>UniSoft<span className="ceoBrandDot">.</span></span>
+            </Link>
+            <p>Building useful technology for a changing world.</p>
+            <div className="ceoFooterLinks">
+              <Link href="/about">About</Link>
+              <Link href="/services">Services</Link>
+              <Link href="/portfolio">Portfolio</Link>
+              <Link href="/contact">Contact</Link>
+            </div>
+            <span className="ceoFooterCopyright">© {new Date().getFullYear()} UniSoft Pvt Ltd. All rights reserved.</span>
+          </footer>
         </div>
       </main>
     </>
