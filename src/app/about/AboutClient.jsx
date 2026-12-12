@@ -139,7 +139,7 @@ function AboutClient() {
         </motion.div>
         <div className="statsGrid">
           {[
-            { value: "50+", label: "Projects Completed" },
+            { value: "100+", label: "Projects Completed" },
             { value: "30+", label: "Happy Clients" },
             { value: "3+", label: "Years Experience" },
           ].map((stat, i) => (

@@ -254,7 +254,7 @@ export default function CEOPage() {
             <div className="ceoHeroRight">
               <div className="ceoImgWrapper">
                 <Image
-                  src="/assets/UniSoft_CEO.png"
+                  src="/assets/UniSoft_CEO.webp"
                   alt={`${NAME}, Founder & CEO of UniSoft`}
                   width={420}
                   height={500}

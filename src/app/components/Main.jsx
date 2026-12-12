@@ -547,7 +547,7 @@ const Main = () => {
             <div className="mainFounderImgBox">
               {/* TODO: add the file's real width/height (or switch to next/image) to prevent layout shift */}
               <img
-                src="/assets/UniSoft_CEO.png"
+                src="/assets/UniSoft_CEO.webp"
                 alt="Roshaan Ahmad, Founder & CEO of UniSoft"
                 className="mainFounderImg"
                 loading="lazy"
