@@ -442,7 +442,7 @@ export const ceoSchema = {
     name: "Roshaan Ahmad",
     jobTitle: "Founder & CEO",
     url: `${SITE}/ceo`,
-    image: `${SITE}/assets/ceo.jpeg`,
+    image: `${SITE}/assets/UniSoft_CEO_Roshaan.png`,
     description:
       "Roshaan Ahmad is the founder and CEO of UniSoft, a software development, SEO and AI automation agency.",
     worksFor: ref(ORG_ID),
