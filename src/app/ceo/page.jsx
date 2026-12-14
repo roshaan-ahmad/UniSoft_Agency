@@ -4,6 +4,7 @@ import Link from "next/link";
 import "../../app/ceo/ceo.css";
 import SeoSchema from "../components/SeoSchema";
 import { ceoSchema, breadcrumbSchema } from "../lib/schema";
+import CeoGalleryCarousel from "./CeoGalleryCarousel";
 
 const NAME = "Roshaan Ahmad";
 const ROLE = "Founder & CEO, UniSoft Pvt Ltd";
@@ -144,6 +145,23 @@ const PROJECTS = [
     linkLabel: null,
     visual: "projectVisual--cyan",
     icon: "ri-graduation-cap-line",
+  },
+];
+
+// Carousel slides. Add or remove entries here. Every image must exist inside /public.
+// `position` controls the crop focus if you switch the CSS to object-fit: cover.
+const CEO_GALLERY = [
+  {
+    image: "/assets/UniSoft_CEO_Roshaan.png",
+    title: "Founder Portrait",
+    category: "Leadership",
+    position: "center 30%",
+  },
+  {
+    image: "/assets/Best_Performance.png",
+    title: "Best Performance Award",
+    category: "Recognition",
+    position: "center",
   },
 ];
 
@@ -393,40 +411,13 @@ export default function CEOPage() {
 
           <section className="ceoGallerySection ceoSection" id="gallery">
             <SectionHeading
-              eyebrow="Inside the journey"
-              title={<>A closer look at the person<br /><span>behind the work.</span></>}
-              description="A personal gallery featuring the founder and the work behind UniSoft. More moments can be added as new photos become available."
+              eyebrow="Personal moments"
+              title={<>A little more of the person<br /><span>behind the work.</span></>}
+              description="A collection of founder portraits, office moments and snapshots from the journey of building UniSoft."
               index="05"
             />
-            <div className="ceoGalleryGrid">
-              <figure className="ceoGalleryFeature">
-                <Image
-                  src="/assets/UniSoft_CEO_Roshaan.png"
-                  alt="Roshaan Ahmad, Founder and CEO of UniSoft"
-                  fill
-                  sizes="(max-width: 760px) 100vw, 58vw"
-                  className="ceoGalleryImage"
-                />
-                <figcaption>
-                  <span>01 / Founder portrait</span>
-                  <strong>Roshaan Ahmad</strong>
-                </figcaption>
-              </figure>
-              <div className="ceoGallerySide">
-                <div className="ceoGalleryNote ceoGalleryNote--blue">
-                  <span className="ceoGalleryNoteIcon"><i className="ri-lightbulb-flash-line" /></span>
-                  <span className="ceoGalleryNoteLabel">Ideas into impact</span>
-                  <strong>Think clearly.<br />Build purposefully.</strong>
-                  <small>Leadership · Engineering · Innovation</small>
-                </div>
-                <div className="ceoGalleryNote ceoGalleryNote--violet">
-                  <span className="ceoGalleryNoteIcon"><i className="ri-building-2-line" /></span>
-                  <span className="ceoGalleryNoteLabel">The UniSoft mindset</span>
-                  <strong>Technology that<br />moves business forward.</strong>
-                  <small>People · Products · Progress</small>
-                </div>
-              </div>
-            </div>
+
+            <CeoGalleryCarousel photos={CEO_GALLERY} name={NAME} />
           </section>
 
           <section className="ceoStats ceoReveal" aria-label="UniSoft highlights">

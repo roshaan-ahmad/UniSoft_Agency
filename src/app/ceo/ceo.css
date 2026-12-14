@@ -83,6 +83,7 @@
 }
 .ceoSkipLink:focus { top: 16px; }
 
+/* ---------- Navigation ---------- */
 .ceoQuickNav {
   min-height: 66px;
   display: flex;
@@ -150,13 +151,14 @@
 }
 .ceoNavCta:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(43, 93, 255, .34); }
 
+/* ---------- Hero ---------- */
 .ceoHero {
   min-height: 650px;
   display: grid;
   grid-template-columns: 1.05fr .95fr;
   align-items: center;
   gap: 54px;
-  padding: 92px 4% 74px;
+  padding: 5px 4% 74px;
 }
 .ceoHeroCopy { position: relative; z-index: 2; }
 .ceoAvailability {
@@ -289,6 +291,7 @@
   min-height: 500px;
   display: grid;
   place-items: center;
+  top: -4rem;
 }
 .ceoPortraitHalo {
   position: absolute;
@@ -372,6 +375,7 @@
 }
 .ceoCaptionLine { width: 22px; height: 1px; background: #4e8eff; }
 
+/* ---------- Stats ---------- */
 .ceoStats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -409,6 +413,7 @@
 .ceoStatLabel { margin-top: 5px; color: #8999b7; font-size: 11px; }
 .ceoStatIndex { position: absolute; top: 13px; right: 15px; color: rgba(143, 164, 207, .3); font-size: 10px; letter-spacing: 1px; }
 
+/* ---------- Sections ---------- */
 .ceoSection { margin: 0 4% 130px; scroll-margin-top: 35px; }
 .ceoSectionHeading { max-width: 720px; margin-bottom: 42px; }
 .ceoEyebrow {
@@ -440,6 +445,7 @@
   line-height: 1.9;
 }
 
+/* ---------- About ---------- */
 .ceoAboutSection {
   display: grid;
   grid-template-columns: 1.03fr .97fr;
@@ -486,6 +492,7 @@
 .ceoPillar p { max-width: 490px; margin: 0; color: #95a5c1; font-size: 12px; line-height: 1.8; }
 .ceoPillarAccent { position: absolute; right: -35px; bottom: -55px; width: 130px; height: 100px; border-radius: 50%; background: rgba(56, 111, 255, .09); filter: blur(24px); }
 
+/* ---------- Timeline ---------- */
 .ceoTimeline { position: relative; max-width: 900px; }
 .ceoTimelineItem { position: relative; display: grid; grid-template-columns: 48px 1fr 40px; gap: 22px; align-items: stretch; }
 .ceoTimelineRail { display: flex; flex-direction: column; align-items: center; }
@@ -508,6 +515,7 @@
 .ceoTimelineCard p { margin: 0; color: #96a5c0; font-size: 12px; line-height: 1.8; }
 .ceoTimelineCount { padding-top: 25px; color: #526581; font-size: 11px; text-align: right; }
 
+/* ---------- Capabilities ---------- */
 .ceoCapabilityGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
 .ceoCapabilityCard {
   position: relative; min-height: 255px; padding: 23px 20px;
@@ -524,6 +532,7 @@
 .ceoCapabilityCard li { display: flex; gap: 8px; align-items: flex-start; color: #9baac4; font-size: 11px; line-height: 1.5; }
 .ceoCapabilityCard li i { color: #5cd9bc; font-size: 14px; }
 
+/* ---------- Projects ---------- */
 .ceoProjectsHeading { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; }
 .ceoProjectsHeading .ceoSectionHeading { margin-bottom: 40px; }
 .ceoAllProjects { margin-bottom: 43px; white-space: nowrap; }
@@ -563,6 +572,7 @@
 .ceoProjectLink:hover { color: #c2e8ff !important; }
 .ceoProjectPrivate { display: inline-block; margin-top: 19px; color: #7184a5; font-size: 10px; }
 
+/* ---------- Closing + footer ---------- */
 .ceoClosing {
   position: relative; display: flex; align-items: center; justify-content: space-between;
   min-height: 340px; margin: 0 4% 85px; padding: 58px 7%;
@@ -599,6 +609,231 @@
   50% { transform: rotate(-8deg) translateY(-12px); }
 }
 
+/* ---------- Compact nav under hero ---------- */
+.ceoQuickNav--underHero {
+  min-height: 48px;
+  width: min(100% - 8%, 1040px);
+  margin: -18px auto 76px;
+  padding: 6px 10px;
+  border-radius: 13px;
+  gap: 14px;
+  background: rgba(9, 17, 36, .82);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, .18);
+}
+.ceoQuickNav--underHero .ceoBrand { font-size: 13px; gap: 7px; }
+.ceoQuickNav--underHero .ceoBrandMark { width: 29px; height: 29px; border-radius: 9px; font-size: 15px; }
+.ceoQuickNav--underHero .ceoQuickNavLinks { gap: clamp(12px, 2.2vw, 27px); }
+.ceoQuickNav--underHero .ceoQuickNavLinks a { font-size: 11px; }
+.ceoQuickNav--underHero .ceoNavCta { padding: 8px 12px; border-radius: 9px; font-size: 11px; }
+
+/* ---------- Entrance motion ---------- */
+.ceoReveal { animation: ceoRevealUp .85s cubic-bezier(.2,.7,.2,1) both; }
+.ceoReveal--left { animation-name: ceoRevealLeft; }
+.ceoReveal--right { animation-name: ceoRevealRight; }
+.ceoSectionHeading { animation: ceoRevealUp .8s cubic-bezier(.2,.7,.2,1) both; }
+.ceoStat, .ceoPillar, .ceoTimelineItem, .ceoCapabilityCard, .ceoProjectCard {
+  animation: ceoRevealUp .75s cubic-bezier(.2,.7,.2,1) both;
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.ceoStat:nth-child(2), .ceoPillar:nth-child(2), .ceoTimelineItem:nth-child(2), .ceoCapabilityCard:nth-child(2), .ceoProjectCard:nth-child(2) { animation-delay: .10s; }
+.ceoStat:nth-child(3), .ceoPillar:nth-child(3), .ceoTimelineItem:nth-child(3), .ceoCapabilityCard:nth-child(3), .ceoProjectCard:nth-child(3) { animation-delay: .20s; }
+.ceoStat:nth-child(4), .ceoCapabilityCard:nth-child(4), .ceoTimelineItem:nth-child(4) { animation-delay: .30s; }
+.ceoStat:hover, .ceoPillar:hover, .ceoCapabilityCard:hover, .ceoProjectCard:hover { transform: translateY(-6px); }
+.ceoClosingContent { animation: ceoRevealUp .9s cubic-bezier(.2,.7,.2,1) both; }
+.ceoPageFooter { animation: ceoRevealUp .8s ease both; }
+@keyframes ceoRevealUp { from { opacity: 0; transform: translate3d(0, 28px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes ceoRevealLeft { from { opacity: 0; transform: translate3d(-30px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes ceoRevealRight { from { opacity: 0; transform: translate3d(30px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+
+/* =========================================================
+   CEO GALLERY CAROUSEL
+========================================================= */
+.ceoGallerySection { margin-top: 0; }
+
+.ceoCarousel {
+  position: relative;
+  outline: none;
+}
+.ceoCarousel:focus-visible .ceoCarouselStage {
+  outline: 2px solid var(--ceo-cyan);
+  outline-offset: 4px;
+}
+
+.ceoCarouselStage {
+  position: relative;
+  height: clamp(380px, 52vw, 560px);
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(151, 174, 255, .16);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #17264a, #090f20);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, .35);
+}
+
+/* Slides cross-fade; the active one gets a slow settle-in zoom. */
+.ceoCarouselSlide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .9s ease, visibility 0s linear .9s;
+}
+.ceoCarouselSlide.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+  transition: opacity .9s ease, visibility 0s;
+}
+
+/* Blurred copy fills the stage so any photo shape looks intentional. */
+.ceoCarouselBackdrop {
+  object-fit: cover;
+  filter: blur(34px) saturate(1.2) brightness(.55);
+  transform: scale(1.15);
+}
+.ceoCarouselImage {
+  object-fit: contain;
+  transform: scale(1);
+  transition: transform 6s cubic-bezier(.2, .6, .2, 1);
+}
+.ceoCarouselSlide.is-active .ceoCarouselImage { transform: scale(1.035); }
+
+.ceoCarouselShade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 55%, rgba(3, 7, 18, .88) 100%);
+}
+.ceoCarouselCaption {
+  position: absolute;
+  z-index: 2;
+  right: 28px;
+  bottom: 26px;
+  left: 28px;
+  display: grid;
+  gap: 6px;
+  transform: translateY(10px);
+  opacity: 0;
+  transition: opacity .6s ease .25s, transform .6s ease .25s;
+}
+.ceoCarouselSlide.is-active .ceoCarouselCaption {
+  transform: translateY(0);
+  opacity: 1;
+}
+.ceoCarouselCaption span {
+  color: #9bbcff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .4px;
+}
+.ceoCarouselCaption strong {
+  color: #fff;
+  font-size: clamp(20px, 2.6vw, 30px);
+  letter-spacing: -.8px;
+}
+
+.ceoCarouselCounter {
+  position: absolute;
+  z-index: 3;
+  top: 16px;
+  right: 16px;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, .9);
+  background: rgba(5, 9, 22, .45);
+  backdrop-filter: blur(12px);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ceoCarouselArrow {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(5, 9, 22, .5);
+  backdrop-filter: blur(12px);
+  font-size: 24px;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.ceoCarouselArrow:hover {
+  border-color: rgba(120, 165, 255, .6);
+  background: rgba(40, 100, 255, .45);
+}
+.ceoCarouselArrow:active { transform: translateY(-50%) scale(.94); }
+.ceoCarouselArrow--prev { left: 16px; }
+.ceoCarouselArrow--next { right: 16px; }
+.ceoCarouselArrow:focus-visible,
+.ceoCarouselDot:focus-visible,
+.ceoCarouselToggle:focus-visible {
+  outline: 2px solid var(--ceo-cyan);
+  outline-offset: 3px;
+}
+
+.ceoCarouselControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+.ceoCarouselDots { display: flex; align-items: center; gap: 8px; }
+.ceoCarouselDot {
+  position: relative;
+  width: 12px;
+  height: 6px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(150, 176, 255, .25);
+  cursor: pointer;
+  transition: width .35s ease, background .25s ease;
+}
+.ceoCarouselDot:hover { background: rgba(150, 176, 255, .5); }
+.ceoCarouselDot.is-active { width: 52px; }
+.ceoCarouselDotFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #3978ff, #42d8ff);
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: ceoCarouselProgress linear forwards;
+}
+@keyframes ceoCarouselProgress { to { transform: scaleX(1); } }
+
+/* No autoplay (reduced motion): show the active dot as solid. */
+.ceoCarouselDot.is-active .ceoCarouselDotFill:not([style]) { transform: scaleX(1); animation: none; }
+
+.ceoCarouselToggle {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--ceo-line);
+  border-radius: 50%;
+  color: #c7d6f5;
+  background: rgba(255, 255, 255, .04);
+  font-size: 15px;
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease;
+}
+.ceoCarouselToggle:hover { border-color: rgba(112, 159, 255, .5); background: rgba(63, 111, 255, .1); }
+
+/* ---------- Responsive ---------- */
 @media (max-width: 1050px) {
   .ceoHero { gap: 25px; padding-inline: 1%; }
   .ceoHero h1 { letter-spacing: -3.5px; }
@@ -651,6 +886,19 @@
   .ceoPageFooter > p { grid-column: 1 / -1; grid-row: 2; }
   .ceoFooterLinks { grid-column: 1 / -1; grid-row: 3; }
   .ceoFooterCopyright { grid-row: 4; }
+
+  .ceoQuickNav--underHero { width: 100%; margin: 0 auto 62px; min-height: 44px; padding: 6px 8px; }
+  .ceoQuickNav--underHero .ceoQuickNavLinks { display: flex; flex: 1; justify-content: center; gap: 10px; }
+  .ceoQuickNav--underHero .ceoQuickNavLinks a { font-size: 9px; }
+  .ceoQuickNav--underHero .ceoBrand { font-size: 11px; }
+  .ceoQuickNav--underHero .ceoBrandMark { width: 25px; height: 25px; font-size: 13px; }
+  .ceoQuickNav--underHero .ceoNavCta { padding: 7px 8px; font-size: 9px; gap: 4px; }
+
+  .ceoCarouselStage { border-radius: 18px; }
+  .ceoCarouselArrow { width: 38px; height: 38px; font-size: 20px; }
+  .ceoCarouselArrow--prev { left: 10px; }
+  .ceoCarouselArrow--next { right: 10px; }
+  .ceoCarouselCaption { right: 18px; bottom: 18px; left: 18px; }
 }
 
 @media (max-width: 440px) {
@@ -687,8 +935,17 @@
   .ceoClosing h2 { font-size: 34px; }
   .ceoClosing .ceoHeroActions { align-items: stretch; }
   .ceoFooterLinks { gap: 14px; }
+
+  .ceoQuickNav--underHero { gap: 5px; }
+  .ceoQuickNav--underHero .ceoQuickNavLinks { gap: 7px; }
+  .ceoQuickNav--underHero .ceoQuickNavLinks a { font-size: 8px; }
+  .ceoQuickNav--underHero .ceoBrand { gap: 4px; }
+  .ceoQuickNav--underHero .ceoNavCta { font-size: 8px; padding-inline: 6px; }
+
+  .ceoCarouselStage { height: 330px; }
 }
 
+/* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .ceoPage *,
   .ceoPage *::before,
@@ -698,136 +955,9 @@
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
-}
-
-/* CEO page refinement: compact navigation under the hero portrait */
-.ceoQuickNav--underHero {
-  min-height: 48px;
-  width: min(100% - 8%, 1040px);
-  margin: -18px auto 76px;
-  padding: 6px 10px;
-  border-radius: 13px;
-  gap: 14px;
-  background: rgba(9, 17, 36, .82);
-  box-shadow: 0 16px 44px rgba(0, 0, 0, .18);
-}
-.ceoQuickNav--underHero .ceoBrand { font-size: 13px; gap: 7px; }
-.ceoQuickNav--underHero .ceoBrandMark { width: 29px; height: 29px; border-radius: 9px; font-size: 15px; }
-.ceoQuickNav--underHero .ceoQuickNavLinks { gap: clamp(12px, 2.2vw, 27px); }
-.ceoQuickNav--underHero .ceoQuickNavLinks a { font-size: 11px; }
-.ceoQuickNav--underHero .ceoNavCta { padding: 8px 12px; border-radius: 9px; font-size: 11px; }
-
-/* Founder gallery */
-.ceoGallerySection { margin-top: 0; }
-.ceoGalleryGrid {
-  display: grid;
-  grid-template-columns: 1.25fr .75fr;
-  gap: 18px;
-  min-height: 420px;
-}
-.ceoGalleryFeature {
-  position: relative;
-  min-height: 420px;
-  margin: 0;
-  overflow: hidden;
-  isolation: isolate;
-  border: 1px solid rgba(151, 174, 255, .16);
-  border-radius: 24px;
-  background: linear-gradient(145deg, #17264a, #090f20);
-}
-.ceoGalleryFeature::after {
-  position: absolute;
-  z-index: 1;
-  inset: 35% 0 0;
-  content: "";
-  background: linear-gradient(180deg, transparent, rgba(3, 7, 18, .9));
-  pointer-events: none;
-}
-.ceoGalleryImage { object-fit: cover; object-position: center 32%; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
-.ceoGalleryFeature:hover .ceoGalleryImage { transform: scale(1.045); }
-.ceoGalleryFeature figcaption {
-  position: absolute;
-  z-index: 2;
-  right: 26px;
-  bottom: 24px;
-  left: 26px;
-  display: grid;
-  gap: 7px;
-}
-.ceoGalleryFeature figcaption span,
-.ceoGalleryNoteLabel { color: #8fb4ff; font-size: 10px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; }
-.ceoGalleryFeature figcaption strong { color: #fff; font-size: clamp(23px, 3vw, 34px); letter-spacing: -1px; }
-.ceoGallerySide { display: grid; grid-template-rows: 1fr 1fr; gap: 18px; }
-.ceoGalleryNote {
-  position: relative;
-  display: flex;
-  min-height: 200px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
-  gap: 10px;
-  overflow: hidden;
-  padding: 25px;
-  border: 1px solid rgba(151, 174, 255, .14);
-  border-radius: 22px;
-  background: radial-gradient(circle at 90% 5%, rgba(62, 128, 255, .22), transparent 50%), #0b142a;
-  transition: transform .3s ease, border-color .3s ease;
-}
-.ceoGalleryNote:hover { transform: translateY(-5px); border-color: rgba(103, 151, 255, .4); }
-.ceoGalleryNote--violet { background: radial-gradient(circle at 90% 5%, rgba(135, 83, 255, .24), transparent 50%), #11102a; }
-.ceoGalleryNoteIcon { position: absolute; top: 22px; right: 22px; display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgba(147, 173, 255, .18); border-radius: 13px; color: #8eb4ff; font-size: 19px; }
-.ceoGalleryNote strong { color: #f5f7ff; font-size: clamp(18px, 2vw, 23px); line-height: 1.25; letter-spacing: -.6px; }
-.ceoGalleryNote small { color: #8292ae; font-size: 10px; }
-
-/* Motion system: soft entrance, staggered cards and gentle hover feedback */
-.ceoReveal { animation: ceoRevealUp .85s cubic-bezier(.2,.7,.2,1) both; }
-.ceoReveal--left { animation-name: ceoRevealLeft; }
-.ceoReveal--right { animation-name: ceoRevealRight; }
-.ceoSectionHeading { animation: ceoRevealUp .8s cubic-bezier(.2,.7,.2,1) both; }
-.ceoStat, .ceoPillar, .ceoTimelineItem, .ceoCapabilityCard, .ceoProjectCard {
-  animation: ceoRevealUp .75s cubic-bezier(.2,.7,.2,1) both;
-  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
-}
-.ceoStat:nth-child(2), .ceoPillar:nth-child(2), .ceoTimelineItem:nth-child(2), .ceoCapabilityCard:nth-child(2), .ceoProjectCard:nth-child(2) { animation-delay: .10s; }
-.ceoStat:nth-child(3), .ceoPillar:nth-child(3), .ceoTimelineItem:nth-child(3), .ceoCapabilityCard:nth-child(3), .ceoProjectCard:nth-child(3) { animation-delay: .20s; }
-.ceoStat:nth-child(4), .ceoCapabilityCard:nth-child(4), .ceoTimelineItem:nth-child(4) { animation-delay: .30s; }
-.ceoTimelineItem:nth-child(5) { animation-delay: .4s; }
-.ceoTimelineItem:nth-child(6) { animation-delay: .5s; }
-.ceoStat:hover, .ceoPillar:hover, .ceoCapabilityCard:hover, .ceoProjectCard:hover { transform: translateY(-6px); }
-.ceoGalleryFeature, .ceoGalleryNote { animation: ceoRevealUp .9s cubic-bezier(.2,.7,.2,1) both; }
-.ceoGallerySide .ceoGalleryNote:nth-child(2) { animation-delay: .14s; }
-.ceoClosingContent { animation: ceoRevealUp .9s cubic-bezier(.2,.7,.2,1) both; }
-.ceoPageFooter { animation: ceoRevealUp .8s ease both; }
-@keyframes ceoRevealUp { from { opacity: 0; transform: translate3d(0, 28px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
-@keyframes ceoRevealLeft { from { opacity: 0; transform: translate3d(-30px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
-@keyframes ceoRevealRight { from { opacity: 0; transform: translate3d(30px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
-
-@media (max-width: 760px) {
-  .ceoQuickNav--underHero { width: 100%; margin: 0 auto 62px; min-height: 44px; padding: 6px 8px; }
-  .ceoQuickNav--underHero .ceoQuickNavLinks { display: flex; flex: 1; justify-content: center; gap: 10px; }
-  .ceoQuickNav--underHero .ceoQuickNavLinks a { font-size: 9px; }
-  .ceoQuickNav--underHero .ceoBrand { font-size: 11px; }
-  .ceoQuickNav--underHero .ceoBrandMark { width: 25px; height: 25px; font-size: 13px; }
-  .ceoQuickNav--underHero .ceoNavCta { padding: 7px 8px; font-size: 9px; gap: 4px; }
-  .ceoGalleryGrid { grid-template-columns: 1fr; min-height: 0; }
-  .ceoGalleryFeature { min-height: 390px; }
-  .ceoGallerySide { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; gap: 12px; }
-  .ceoGalleryNote { min-height: 190px; padding: 18px; }
-  .ceoGalleryNote strong { font-size: 17px; }
-  .ceoGalleryNoteIcon { top: 15px; right: 15px; width: 35px; height: 35px; }
-}
-@media (max-width: 440px) {
-  .ceoQuickNav--underHero { gap: 5px; }
-  .ceoQuickNav--underHero .ceoQuickNavLinks { gap: 7px; }
-  .ceoQuickNav--underHero .ceoQuickNavLinks a { font-size: 8px; }
-  .ceoQuickNav--underHero .ceoBrand { gap: 4px; }
-  .ceoQuickNav--underHero .ceoNavCta { font-size: 8px; padding-inline: 6px; }
-  .ceoGalleryFeature { min-height: 330px; }
-  .ceoGallerySide { grid-template-columns: 1fr; }
-  .ceoGalleryNote { min-height: 165px; }
-}
-@media (prefers-reduced-motion: reduce) {
   .ceoReveal, .ceoSectionHeading, .ceoStat, .ceoPillar, .ceoTimelineItem,
-  .ceoCapabilityCard, .ceoProjectCard, .ceoGalleryFeature, .ceoGalleryNote,
-  .ceoClosingContent, .ceoPageFooter { animation: none !important; }
+  .ceoCapabilityCard, .ceoProjectCard, .ceoClosingContent, .ceoPageFooter { animation: none !important; }
+  .ceoCarouselImage,
+  .ceoCarouselSlide.is-active .ceoCarouselImage { transform: none; transition: none; }
+  .ceoCarouselCaption { transition: none; }
 }
