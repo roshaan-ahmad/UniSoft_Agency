@@ -381,10 +381,10 @@ export default function CEOPage() {
                 <span className="ceoFloatingIcon"><i className="ri-lightbulb-flash-line" /></span>
                 <span><strong>Think.</strong><small>Build with purpose.</small></span>
               </div>
-              <div className="ceoFloatingCard ceoFloatingCard--bottom">
+              {/* <div className="ceoFloatingCard ceoFloatingCard--bottom">
                 <span className="ceoFloatingIcon ceoFloatingIcon--green"><i className="ri-code-s-slash-line" /></span>
                 <span><strong>Make it real.</strong><small>Technology that works.</small></span>
-              </div>
+              </div> */}
               <div className="ceoPortraitCaption">
                 <span className="ceoCaptionLine" />
                 <span>Leadership · Engineering · Innovation</span>
